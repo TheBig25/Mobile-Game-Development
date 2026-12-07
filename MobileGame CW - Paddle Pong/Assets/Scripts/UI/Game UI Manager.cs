@@ -61,6 +61,7 @@ public class GameUIManager : MonoBehaviour
     public void ActivateLoseMenu()
     {
         Time.timeScale = 0f;
+        playerManager.canMove = false;
         loseMenu.SetActive(true);
         mainGameUI.SetActive(false);
     }
@@ -68,6 +69,7 @@ public class GameUIManager : MonoBehaviour
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        playerManager.canMove = true;
         Time.timeScale = 1f;
     }
 }
