@@ -7,6 +7,7 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] int moveSpeed;
     [SerializeField] float topBound;
     [SerializeField] float bottomBound;
+    [SerializeField] public bool canMove;
 
     [SerializeField] public int playerScore;
     public float TopBound => topBound;
@@ -21,11 +22,25 @@ public class PlayerManager : MonoBehaviour
         playerScore = 0;
     }
 
+    void Start()
+    {
+        canMove = true;
+    }
+
     void Update()
     {
-        HandleTouchMovement();
-        ClampPosition();
-        KeyboardMovement();
+
+        if (canMove == true)
+        {
+            HandleTouchMovement();
+            ClampPosition();
+
+        #if UNITY_EDITOR
+            KeyboardMovement();
+        #endif
+        }
+
+
     }
 
     void HandleTouchMovement()
