@@ -179,4 +179,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5ed35d36eb31284d84d86d285c74999, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet_Yellow
-  bulletSpeed: 10
+  bulletSpeed: 20
+  vibrateDurationMS: 100
