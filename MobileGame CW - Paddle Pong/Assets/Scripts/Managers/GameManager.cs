@@ -8,8 +8,6 @@ public class GameManager : MonoBehaviour
     public int HighScore => PlayerPrefs.GetInt(HighScoreKey, 0);
     public bool IsNewHighScore { get; private set; }
 
-    
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,7 +28,9 @@ public class GameManager : MonoBehaviour
         {
             PlayerPrefs.SetInt(HighScoreKey, score);
             //Write to disk incase of error/crash
-            PlayerPrefs.Save();   
+            PlayerPrefs.Save();
+            //Check highscore
+            Debug.Log("High score: " + HighScore + " new: " + IsNewHighScore);
         }
     }
 }
