@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static GameSettings;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -39,55 +41,53 @@ public class PlayerManager : MonoBehaviour
             KeyboardMovement();
         #endif
         }
-
-
     }
 
     void HandleTouchMovement()
     {
-        //Touch inputs
-        if (Input.touchCount == 0)
+        //Disable touch controls if Gyro enabled
+        if (GameSettings.Mode == ControlMode.Gyro) return;
+
+        //Get the current touch input
+        Pointer pointer = Pointer.current;
+        if (pointer == null) return;
+
+        //Start dragging
+        if (pointer.press.wasPressedThisFrame)
+        {
+            lastTouchPosition = pointer.position.ReadValue();
+            isDragging = true;
+            return;
+        }
+
+        //Stop dragging
+        if (!pointer.press.isPressed)
         {
             isDragging = false;
             return;
         }
 
-        Touch touch = Input.GetTouch(0);
-
-        //Set dragging to true when finger touches the screen
-        if (touch.phase == TouchPhase.Began)
+        if (!isDragging)
         {
-            lastTouchPosition = touch.position;
-            isDragging = true;
-        }
-        //Update player position based on touch movement
-        else if (touch.phase == TouchPhase.Moved && isDragging)
-        {
-            Camera mainCamera = Camera.main;
-            if (mainCamera == null)
-            {
-                return;
-            }
+            return;
+        }   
+            
 
-            float cameraDistance = Mathf.Abs(transform.position.z - mainCamera.transform.position.z);
+        Camera mainCamera = Camera.main;
+        if (mainCamera == null) return;
 
-            //Convert the touch position from screen to world space
-            Vector3 previousWorldPosition = mainCamera.ScreenToWorldPoint(new Vector3(lastTouchPosition.x, lastTouchPosition.y, cameraDistance));
+        //Get the current touch position and convert it to world space
+        Vector2 touchPosition = pointer.position.ReadValue();
+        float cameraDistance = Mathf.Abs(transform.position.z - mainCamera.transform.position.z);
 
-            Vector3 currentWorldPosition = mainCamera.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, cameraDistance));
+        //Convert the touch position from screen to world space
+        Vector3 previousWorldPosition = mainCamera.ScreenToWorldPoint(new Vector3(lastTouchPosition.x, lastTouchPosition.y, cameraDistance));
+        Vector3 currentWorldPosition = mainCamera.ScreenToWorldPoint(new Vector3(touchPosition.x, touchPosition.y, cameraDistance));
 
-            //Move player
-            float verticalMovement = currentWorldPosition.y - previousWorldPosition.y;
-
-            transform.position += new Vector3(0f, verticalMovement, 0f);
-            lastTouchPosition = touch.position;
-        }
-
-        //Stop moving when finger lifted
-        else if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
-        {
-            isDragging = false;
-        }
+        //Move player
+        float verticalMovement = currentWorldPosition.y - previousWorldPosition.y;
+        transform.position += new Vector3(0f, verticalMovement, 0f);
+        lastTouchPosition = touchPosition;
     }
 
     void ClampPosition()
@@ -100,10 +100,17 @@ public class PlayerManager : MonoBehaviour
 
     void KeyboardMovement()
     {
-        //Keyboard inputs
-        float verticalInput = Input.GetAxis("Vertical");
-        Vector3 movement = new Vector3(0f, verticalInput * moveSpeed * Time.deltaTime, 0f);
-        transform.position += movement;
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            return;
+        }
+
+        float verticalInput = 0f;
+        if (keyboard.upArrowKey.isPressed || keyboard.wKey.isPressed) {verticalInput += 1f;}
+        if (keyboard.downArrowKey.isPressed || keyboard.sKey.isPressed) {verticalInput -= 1f;}
+
+        transform.position += new Vector3(0f, verticalInput * moveSpeed * Time.deltaTime, 0f);
     }
 
     //When bullet hits player, add to score
@@ -112,13 +119,17 @@ public class PlayerManager : MonoBehaviour
         playerScore += scoreToAdd;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Bullet"))
         {
             AddScore(100);
-            //Vibrate on collision
-            //Handheld.Vibrate();
+            //Vibrate on collision if haptics enabled
+            if (GameSettings.HapticsOn)
+            {
+                Handheld.Vibrate();
+            }
+                
         }
     }
 }

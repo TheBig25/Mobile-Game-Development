@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -22,15 +23,26 @@ public class PlayerHealth : MonoBehaviour
         //Limit health
         currentHealth = Mathf.Clamp(currentHealth, 0, startingHealth);
 
-        if (Input.GetKeyDown(KeyCode.O))
-        {
-            PlayerTakeDamage(1);
-        }
+        DebugHealthOptions();
 
     }
 
     public void PlayerTakeDamage(float _damage)
     {
         currentHealth = Mathf.Clamp(currentHealth - _damage, 0, startingHealth);
+    }
+
+    void DebugHealthOptions()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            return;
+        }
+
+        if (keyboard.oKey.isPressed)
+        {
+            PlayerTakeDamage(1);
+        }
     }
 }

@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameUIManager : MonoBehaviour
@@ -67,12 +68,9 @@ public class GameUIManager : MonoBehaviour
 
 
         //Pause Menu
-        if (gamePaused == true)
+        if (gamePaused && !loseMenuActive && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            if (Input.GetButtonDown("Cancel"))
-            {
-                ContinueGame();
-            }
+            ContinueGame();
         }
     }
 
@@ -130,6 +128,7 @@ public class GameUIManager : MonoBehaviour
 
     public void BackToMenu()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("Title Screen");
     }
 }

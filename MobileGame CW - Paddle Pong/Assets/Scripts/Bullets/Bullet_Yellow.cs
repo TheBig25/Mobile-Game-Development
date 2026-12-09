@@ -29,7 +29,7 @@ public class Bullet_Yellow : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            direction = 1;         
+            direction = 1;
         }
 
         if (collision.gameObject.CompareTag("Hitplane"))

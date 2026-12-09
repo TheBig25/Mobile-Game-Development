@@ -3,7 +3,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     //High score key for PlayerPrefs
-    const string HighScoreKey = "HighScore";
+    public const string HighScoreKey = "HighScore";
 
     public int HighScore => PlayerPrefs.GetInt(HighScoreKey, 0);
     public bool IsNewHighScore { get; private set; }
