@@ -19,7 +19,7 @@ public class MobileSettings : MonoBehaviour
         
     }
 
-    //Pause application when the app is paused or resumed
+    //Pause application when focus lost
     void OnApplicationPause(bool pauseStatus)
     {
         if (pauseStatus)

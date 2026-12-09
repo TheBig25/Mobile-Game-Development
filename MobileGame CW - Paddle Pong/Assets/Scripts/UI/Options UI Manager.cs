@@ -91,6 +91,7 @@ public class OptionsUIManager : MonoBehaviour
         }
 
         PlayerPrefs.DeleteKey(GameManager.HighScoreKey);
+        PlayerPrefs.DeleteKey(GameSettings.Sensitivity.ToString());
         PlayerPrefs.Save();
 
         resetReady = false;

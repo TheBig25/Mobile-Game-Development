@@ -30,7 +30,6 @@ public class Bullet_Yellow : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             direction = 1;
-            Handheld.Vibrate();
         }
 
         if (collision.gameObject.CompareTag("Hitplane"))
