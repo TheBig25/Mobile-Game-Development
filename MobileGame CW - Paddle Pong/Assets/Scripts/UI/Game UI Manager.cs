@@ -10,6 +10,7 @@ public class GameUIManager : MonoBehaviour
     PlayerManager playerManager;
     PlayerHealth PlayerHealth;
     GameManager gameManager;
+    DifficultyManager difficultyManager;
 
     [Header("UI Elements")]
     public TextMeshProUGUI scoreText;
@@ -19,6 +20,7 @@ public class GameUIManager : MonoBehaviour
     public TextMeshProUGUI finalScoreText;
     public TextMeshProUGUI lastHighScoreText;
     public TextMeshProUGUI newHighScoreText;
+    public TextMeshProUGUI levelText;
 
     [Header("UI Objects")]
     public GameObject mainGameUI;
@@ -40,6 +42,7 @@ public class GameUIManager : MonoBehaviour
 
         GameObject gManager = GameObject.Find("Game Manager");
         gameManager = gManager.GetComponent<GameManager>();
+        difficultyManager = gManager.GetComponent<DifficultyManager>();
 
         newHighScoreText.gameObject.SetActive(false);
 
@@ -54,6 +57,15 @@ public class GameUIManager : MonoBehaviour
         if (playerManager != null)
         {
             scoreText.text = "Score: " + playerManager.playerScore.ToString();
+        }
+
+        if(difficultyManager != null)
+        {
+            levelText.text = "Level: " + difficultyManager.currentLevel.ToString();
+        }
+        if(difficultyManager.currentLevel >= 8)
+        {
+            levelText.text = "Level: MAX";
         }
 
         //Last High Score Text

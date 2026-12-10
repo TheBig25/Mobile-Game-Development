@@ -3,7 +3,7 @@ using UnityEngine;
 public class BulletSpawner : MonoBehaviour
 {
     [SerializeField] GameObject bulletPrefab;
-    [SerializeField] float spawnInterval = 3f;
+    [SerializeField] public float spawnInterval = 3f;
 
     PlayerManager player;
     float spawnTimer;
@@ -13,6 +13,8 @@ public class BulletSpawner : MonoBehaviour
     {
         player = FindFirstObjectByType<PlayerManager>();
         spawnTimer = spawnInterval;
+        //Make sure spawn interval isn't negative
+        spawnInterval = Mathf.Max(spawnInterval, 0.1f); 
     }
 
     // Update is called once per frame
