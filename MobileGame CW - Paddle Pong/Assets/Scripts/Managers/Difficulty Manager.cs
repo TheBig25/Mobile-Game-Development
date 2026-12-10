@@ -52,8 +52,12 @@ public class DifficultyManager : MonoBehaviour
                 currentLevel = 7;
                 bulletSpawner.spawnInterval = 0.75f;
                 break;
-            case 12500:
+            case 13500:
                 currentLevel = 8;
+                bulletSpawner.spawnInterval = 0.5f;
+                break;
+            case 15000:
+                currentLevel = 9;
                 bulletSpawner.spawnInterval = 0.25f;
                 break;
             default:
